@@ -1,0 +1,6 @@
+# Virtual Environment directories
+venv/
+env/
+.env/
+.venv/
+data/
