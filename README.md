@@ -1,1 +1,1 @@
-# ai_study
+# ai-study
