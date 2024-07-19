@@ -1,3 +1,11 @@
+"""
+This module demonstrates how to use the `HuggingFacePipeline` class from the `langchain_huggingface` module
+to interact with a Hugging Face models. See the `HuggingFacePipeline` class for more details.
+For MacBooks since it uses MPS and PyTorch does not fully support GPUs on MacBook as it uses
+Apple's Metal API. So we need to use the `device_map="auto"` to automatically use the GPU if available.
+But it defaults to CPU.
+"""
+
 from langchain_huggingface import HuggingFacePipeline
 from transformers import AutoModelForCausalLM, AutoTokenizer, pipeline
 
