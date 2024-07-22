@@ -7,11 +7,13 @@ st.set_page_config(page_title="LangChain Streamlit App")
 # Initialize the LangChain language model
 model = OpenAI(api_key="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")
 
+
 # Define a function to get the model response
 def get_model_response(prompt):
     # Using the LangChain interface to get a response from the model
     response = model.generate([prompt], max_tokens=150)
-    return response['choices'][0]['text']
+    return response["choices"][0]["text"]
+
 
 # Streamlit app layout
 st.title("LangChain with Streamlit Example")

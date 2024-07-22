@@ -1,4 +1,5 @@
 import ssl
+
 ssl._create_default_https_context = ssl._create_unverified_context
 
 # Your PyTorch code follows here...
@@ -9,17 +10,21 @@ import torchvision
 import torchvision.transforms as transforms
 
 # Define transformations for the training and testing data
-transform = transforms.Compose([
-    transforms.ToTensor(),
-    transforms.Normalize((0.5,), (0.5,))
-])
+transform = transforms.Compose(
+    [transforms.ToTensor(), transforms.Normalize((0.5,), (0.5,))]
+)
 
 # Load the MNIST dataset
-trainset = torchvision.datasets.MNIST(root='./data', train=True, download=True, transform=transform)
+trainset = torchvision.datasets.MNIST(
+    root="./data", train=True, download=True, transform=transform
+)
 trainloader = torch.utils.data.DataLoader(trainset, batch_size=64, shuffle=True)
 
-testset = torchvision.datasets.MNIST(root='./data', train=False, download=True, transform=transform)
+testset = torchvision.datasets.MNIST(
+    root="./data", train=False, download=True, transform=transform
+)
 testloader = torch.utils.data.DataLoader(testset, batch_size=64, shuffle=False)
+
 
 # Define a simple neural network
 class Net(nn.Module):
@@ -28,13 +33,14 @@ class Net(nn.Module):
         self.fc1 = nn.Linear(28 * 28, 128)
         self.fc2 = nn.Linear(128, 64)
         self.fc3 = nn.Linear(64, 10)
-    
+
     def forward(self, x):
         x = x.view(-1, 28 * 28)
         x = torch.relu(self.fc1(x))
         x = torch.relu(self.fc2(x))
         x = self.fc3(x)
         return x
+
 
 # Initialize the network, loss function, and optimizer
 net = Net()

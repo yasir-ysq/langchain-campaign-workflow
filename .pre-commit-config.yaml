@@ -1,0 +1,64 @@
+# See https://pre-commit.com for more information
+# See https://pre-commit.com/hooks.html for more hooks
+exclude: |
+      (?x)^(
+          .idea/|
+          infrastructure/secrets/|
+          legacy/
+      )$
+repos:
+  - repo: https://github.com/returntocorp/semgrep
+    rev: 'v1.35.0'
+    hooks:
+      - id: semgrep
+        # See https://semgrep.dev/explore to select a ruleset and copy its URL
+        args: ['--config', 'p/secrets', '--error', '--skip-unknown-extensions']
+  - repo: https://github.com/psf/black
+    rev: 23.3.0
+    hooks:
+      - id: black
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.4.0
+    hooks:
+      - id: check-added-large-files
+      - id: check-ast
+      - id: check-byte-order-marker
+      - id: check-case-conflict
+      - id: check-executables-have-shebangs
+      - id: check-json
+      - id: check-symlinks
+      - id: check-toml
+      - id: check-xml
+      # - id: check-yaml
+      #   args: ['--unsafe']
+
+      - id: detect-private-key
+      - id: end-of-file-fixer
+        files: ^.idea/
+      - id: trailing-whitespace
+        exclude: ^infrastructure/secrets/
+  - repo: https://github.com/gruntwork-io/pre-commit
+    rev: v0.1.22
+    hooks:
+      - id: terraform-fmt
+      - id: terraform-validate
+      - id: tflint
+        args:
+          - --disable-rule=terraform_required_providers
+      # - id: shellcheck
+      # - id: gofmt
+      # - id: golint
+  # - repo: https://github.com/pycqa/isort
+  #   rev: 5.12.0
+  #   hooks:
+  #     - id: isort
+  #       args: ["--profile", "black"]
+  # - repo: local
+  #   hooks:
+  #     - id: pytest
+  #       name: pytest
+  #       entry: pytest
+  #       language: python
+  #       'types': [python]
+  #       pass_filenames: false
+  #       stages: [push]

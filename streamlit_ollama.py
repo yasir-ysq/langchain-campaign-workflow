@@ -4,18 +4,19 @@ from langchain_core.prompts import PromptTemplate
 
 # Define the prompt template
 prompt_template = PromptTemplate(
-    input_variables=["question"],
-    template="Q: {question}\nA:"
+    input_variables=["question"], template="Q: {question}\nA:"
 )
 
 # Initialize the Ollama language model
 llm = Ollama(model="llama3")  # Adjust the model name as necessary
+
 
 # Create a function to generate the response
 def generate_response(question):
     prompt = prompt_template.format(question=question)
     response = llm.invoke(prompt)
     return response
+
 
 # Streamlit app
 st.title("Question Answering with Ollama")

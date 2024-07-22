@@ -6,6 +6,7 @@ import torch.optim as optim
 device = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
 print("Using device:", device)
 
+
 # Simple model
 class SimpleModel(nn.Module):
     def __init__(self):
@@ -17,6 +18,7 @@ class SimpleModel(nn.Module):
         x = torch.relu(self.fc1(x))
         x = self.fc2(x)
         return x
+
 
 model = SimpleModel().to(device)
 criterion = nn.CrossEntropyLoss()
@@ -33,4 +35,4 @@ for epoch in range(5):
     loss = criterion(outputs, y_train)
     loss.backward()
     optimizer.step()
-    print(f'Epoch [{epoch+1}/5], Loss: {loss.item():.4f}')
+    print(f"Epoch [{epoch+1}/5], Loss: {loss.item():.4f}")

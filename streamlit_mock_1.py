@@ -1,16 +1,15 @@
 import streamlit as st
+
 # from langchain import LanguageChain, OpenAI
 import logging
+
 
 # Mock the LangChain language model for testing purposes
 class MockOpenAI:
     def generate(self, prompts, max_tokens):
         # Simulate a response
-        return {
-            'choices': [
-                {'text': f"Mock response to: {prompts[0]}"}
-            ]
-        }
+        return {"choices": [{"text": f"Mock response to: {prompts[0]}"}]}
+
 
 # Set the page configuration
 st.set_page_config(page_title="LangChain Streamlit App")
@@ -25,15 +24,17 @@ else:
     # model = OpenAI(api_key="your_openai_api_key")
     pass  # Uncomment and initialize your model here when ready
 
+
 # Define a function to get the model response
 def get_model_response(prompt):
     try:
         # Using the LangChain interface to get a response from the model
         response = model.generate([prompt], max_tokens=150)
-        return response['choices'][0]['text']
+        return response["choices"][0]["text"]
     except Exception as e:
         logging.error(f"Error: {e}")
         return f"Error: {e}"
+
 
 # Streamlit app layout
 st.title("LangChain with Streamlit Example")
